@@ -36,7 +36,7 @@ class ModelConfig:
 
 
 class SiLUFeedForward(nn.Module):
-    """M5 可选对照：两层 FFN；配置 d_ff=4*d_model 可近似匹配 SwiGLU 参数量。"""
+    """M5 可选对照:两层 FFN;配置 d_ff=4*d_model 可近似匹配 SwiGLU 参数量。"""
 
     def __init__(self, d_model, d_ff, device=None, dtype=None):
         super().__init__()
@@ -51,13 +51,13 @@ class TransformerBlock(nn.Module):
     def __init__(self, d_model: int, num_heads: int, d_ff: int, *, context_length: int = 256,
                  rope_theta: float = 10000.0, device=None, dtype=None,
                  use_rope: bool = True, use_norm: bool = True, ffn_type: str = "swiglu"):
-        """PDF transformer_block：直接接收 d_model、num_heads、d_ff。
+        """PDF transformer_block:直接接收 d_model、num_heads、d_ff。
 
-        关键字参数配置位置缓存、设备及 M5 选做；无需先构造 ModelConfig。
+        关键字参数配置位置缓存、设备及 M5 选做;无需先构造 ModelConfig。
         """
         super().__init__()
         if ffn_type not in ("swiglu", "silu") or type(d_ff) is not int or d_ff <= 0:
-            raise ValueError("ffn_type 应为 swiglu/silu，d_ff 应为正整数")
+            raise ValueError("ffn_type 应为 swiglu/silu,d_ff 应为正整数")
         self.attn = MultiHeadSelfAttention(
             d_model, num_heads, max_seq_len=context_length, theta=rope_theta,
             use_rope=use_rope, device=device, dtype=dtype,
@@ -68,12 +68,16 @@ class TransformerBlock(nn.Module):
         self.ffn = ffn_cls(d_model, d_ff, device, dtype)
 
     def forward(self, x, token_positions=None):
-        """T10：两段 pre-norm 残差。输入和输出均为 [...,T,D]。
+        """T10:两段 pre-norm 残差。输入和输出均为 [...,T,D]。
 
         y = x + Attention(RMSNorm₁(x))
         z = y + FFN(RMSNorm₂(y))
         """
-        raise NotImplementedError("TODO T10: TransformerBlock.forward")
+        norm_x = self.ln1(x)
+        y = x+self.attn(norm_x,token_positions = token_positions)
+        norm_y = self.ln2(y)
+        z = y +self.ffn(norm_y)
+        return z
 
 
 class TransformerLM(nn.Module):
@@ -81,7 +85,7 @@ class TransformerLM(nn.Module):
                  num_heads: int, d_ff: int, *, rope_theta: float = 10000.0,
                  device=None, dtype=None, use_rope: bool = True, use_norm: bool = True,
                  ffn_type: str = "swiglu", tie_embeddings: bool = False):
-        """PDF transformer_lm：显式接收词表、上下文、层数及 block 参数。"""
+        """PDF transformer_lm:显式接收词表、上下文、层数及 block 参数。"""
         super().__init__()
         self.config = ModelConfig(vocab_size=vocab_size, context_length=context_length, d_model=d_model,
                                   num_layers=num_layers, num_heads=num_heads, d_ff=d_ff, rope_theta=rope_theta,
@@ -98,18 +102,23 @@ class TransformerLM(nn.Module):
         self.ln_final = RMSNorm(c.d_model, device=device, dtype=dtype) if c.use_norm else nn.Identity()
         self.lm_head = Linear(c.d_model, c.vocab_size, device, dtype)
         if c.tie_embeddings:
-            # 共享参数的初始尺度会影响优化；M5 对照中必须记录此初始化差异。
+            # 共享参数的初始尺度会影响优化;M5 对照中必须记录此初始化差异。
             self.lm_head.weight = self.token_embeddings.weight
 
     def forward(self, token_ids: torch.Tensor) -> torch.Tensor:
-        """T11：h₀ = Embedding(token_ids)，h_l = Block_l(h_{l-1})，l = 1,…,L。
+        """T11:h₀ = Embedding(token_ids),h_l = Block_l(h_{l-1}),l = 1,…,L。
 
         logits = RMSNorm(h_L) W_outᵀ。
-        token_ids [B,T] → logits [B,T,V]；输出为未归一化分数。
+        token_ids [B,T] → logits [B,T,V];输出为未归一化分数。
         """
         if token_ids.shape[-1] > self.context_length or token_ids.shape[-1] == 0:
             raise ValueError("输入长度必须在 [1, context_length] 内")
-        raise NotImplementedError("TODO T11: TransformerLM.forward")
+        h = self.token_embeddings(token_ids)
+        for layer in self.layers:
+            h = layer(h)
+        h = self.ln_final(h)
+        logits = self.lm_head(h)
+        return logits
 
     def config_dict(self):
         return asdict(self.config)

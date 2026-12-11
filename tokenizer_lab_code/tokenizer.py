@@ -1,15 +1,15 @@
-"""C 部分：两版共用的编码器；填写 C1、C2。"""
+"""C 部分:两版共用的编码器;填写 C1、C2。"""
 
 from collections.abc import Iterable, Iterator
-
+from .naive import merge_sequence
 import regex
 
-from .common import Pair, validate_special_tokens
+from .common import Pair, validate_special_tokens,adjacent_pairs
 from .pretokenize import PATTERN, split_special
 
 
 class Tokenizer:
-    """PDF §2.6：由 vocab / merges 构造，或通过 from_files 读取双文件。"""
+    """PDF §2.6:由 vocab / merges 构造,或通过 from_files 读取双文件。"""
 
     def __init__(
         self,
@@ -28,7 +28,7 @@ class Tokenizer:
             raise ValueError("词表中有重复的 bytes")
         if not {bytes([i]) for i in range(256)} <= set(self.vocab.values()):
             raise ValueError("词表必须覆盖全部 256 个单字节")
-        # 兼容原作业：构造编码器时可补入尚未登记的特殊 token。
+        # 兼容原作业:构造编码器时可补入尚未登记的特殊 token。
         for token in self.special_tokens:
             raw = token.encode("utf-8")
             if raw not in self.vocab.values():
@@ -46,21 +46,29 @@ class Tokenizer:
 
     @classmethod
     def from_files(cls, vocab_filepath: str, merges_filepath: str, special_tokens: list[str] | None = None):
-        """教师提供：读取 save_vocab_merges 保存的词表和合并表；不改变 token ID。"""
+        """教师提供:读取 save_vocab_merges 保存的词表和合并表;不改变 token ID。"""
         from .storage import load_vocab_merges
 
         vocab, merges = load_vocab_merges(vocab_filepath, merges_filepath)
         return cls(vocab, merges, special_tokens)
 
     def encode_pretoken(self, raw: bytes) -> list[int]:
-        """TODO C1：把一个普通 pre-token 的 bytes 编码为 token IDs。
+        """TODO C1:把一个普通 pre-token 的 bytes 编码为 token IDs。
 
-        使用 self.merge_ranks 的训练顺序（rank 越小优先），不是当前出现频次。
-        self.byte_to_id 提供最终 bytes -> ID 映射，可复用 A3。
-        不修改词表或 merges；空 bytes 返回空列表。
+        使用 self.merge_ranks 的训练顺序(årank 越小优先）,不是当前出现频次。
+        self.byte_to_id 提供最终 bytes -> ID 映射,可复用 A3。
+        不修改词表或 merges;空 bytes 返回空列表。
         """
-        raise NotImplementedError("TODO C1: encode_pretoken")
-
+        sequence = tuple(bytes([x]) for x in raw)
+        while True:
+            pairs = adjacent_pairs(sequence)
+            candidates = [x for x in pairs if x in self.merge_ranks]
+            best_pairs = min(candidates,key = lambda x:self.merge_ranks[x],default=None)
+            if best_pairs is None:
+                break
+            new_sequence = merge_sequence(sequence,best_pairs)
+            sequence = new_sequence
+        return[self.byte_to_id[x] for x in sequence]
     def encode(self, text: str) -> list[int]:
         if not isinstance(text, str):
             raise TypeError("encode 需要 str")
@@ -74,17 +82,19 @@ class Tokenizer:
         return ids
 
     def decode(self, ids: list[int]) -> str:
-        """TODO C2：查词表，拼接全部 bytes 后统一解码 UTF-8（errors='replace'）。
+        """TODO C2:查词表,拼接全部 bytes 后统一解码 UTF-8(åerrors='replace'）。
 
-        不能逐个 token 解码，因为一个汉字/emoji 的字节可能分布在多个 token 中。
-        空输入返回空字符串；未知 ID 抛出 KeyError，不要静默丢弃。
+        不能逐个 token 解码,因为一个汉字/emoji 的字节可能分布在多个 token 中。
+        空输入返回空字符串;未知 ID 抛出 KeyError,不要静默丢弃。
         """
-        raise NotImplementedError("TODO C2: decode")
+        part = [self.vocab[x] for x in ids]
+        raw = b''.join(part)
+        return raw.decode("utf-8",errors="replace")
 
     def encode_iterable(self, iterable: Iterable[str]) -> Iterator[int]:
-        """教师提供：逐项编码、逐项产出，不一次性读入全部输入。
+        """教师提供:逐项编码、逐项产出,不一次性读入全部输入。
 
-        每个字符串视为完整的编码单元。不是支持任意字符切块的流式 BPE；
+        每个字符串视为完整的编码单元。不是支持任意字符切块的流式 BPE;
         encode_iterable(['hel', 'lo']) 不保证与 encode('hello') 的 IDs 相同。
         """
         for text in iterable:
