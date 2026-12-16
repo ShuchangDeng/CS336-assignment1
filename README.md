@@ -1,6 +1,6 @@
 # CS336 Assignment 1 · 从字节到语言模型
 
-基于 [Stanford CS336](https://github.com/stanford-cs336/assignment1-basics) 的[课程改编版](https://github.com/JLiu-1/CS336-assignment1)，实现字节级 BPE、Transformer、AdamW、可恢复训练和文本采样。在 RTX 4090 上比较了混合精度与 RMSNorm 对速度、显存及验证损失的影响。
+基于 [Stanford CS336](https://github.com/stanford-cs336/assignment1-basics) 的[课程改编版](https://github.com/JLiu-1/CS336-assignment1)，实现字节级 BPE、Transformer、AdamW、可恢复训练和文本采样，并且在 RTX 4090 上比较了混合精度与 RMSNorm 对速度、显存及验证损失的影响。
 
 **[逐项代码位置与正确性证据](docs/experiments/README.md)** · [训练与生成](docs/experiments/m4/report.md) · [两组对照实验](docs/experiments/m5/report.md) · [配置索引](configs/README.md) · [课程原说明](docs/README.md)
 
@@ -16,7 +16,9 @@
 | [M4](docs/experiments/README.md#m4) | S1–S3、G1–G3 · 训练、恢复与生成 | CPU 训练 500 步，验证损失从 9.2222 降至 2.7962 | 86/86 |
 | [M5](docs/experiments/README.md#m5) | 精度与归一化两组独立对照 | 各组清单分别通过实验产物检查 | 91/91 |
 
-M1 采用朴素 BPE，增量版为未实现的选做项。M4、M5 使用自制 TinyStoriesV2-GPT4 子集和 10K 词表，课程是否允许替代统一数据仍待确认。
+M1 采用朴素 BPE，增量版为未实现的选做项。
+
+M4、M5 使用自制 TinyStoriesV2-GPT4 子集和 10K 词表。
 
 ## RTX 4090 实验结果
 
