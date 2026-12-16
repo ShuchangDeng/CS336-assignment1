@@ -1,0 +1,255 @@
+[
+  {
+    "step": 0,
+    "pair": [
+      "68",
+      "65"
+    ],
+    "frequency": 10,
+    "token_id": 257,
+    "token_hex": "6865",
+    "display": "he"
+  },
+  {
+    "step": 1,
+    "pair": [
+      "74",
+      "6865"
+    ],
+    "frequency": 7,
+    "token_id": 258,
+    "token_hex": "746865",
+    "display": "the"
+  },
+  {
+    "step": 2,
+    "pair": [
+      "61",
+      "6e"
+    ],
+    "frequency": 7,
+    "token_id": 259,
+    "token_hex": "616e",
+    "display": "an"
+  },
+  {
+    "step": 3,
+    "pair": [
+      "61",
+      "74"
+    ],
+    "frequency": 6,
+    "token_id": 260,
+    "token_hex": "6174",
+    "display": "at"
+  },
+  {
+    "step": 4,
+    "pair": [
+      "61",
+      "61"
+    ],
+    "frequency": 6,
+    "token_id": 261,
+    "token_hex": "6161",
+    "display": "aa"
+  },
+  {
+    "step": 5,
+    "pair": [
+      "20",
+      "746865"
+    ],
+    "frequency": 5,
+    "token_id": 262,
+    "token_hex": "20746865",
+    "display": " the"
+  },
+  {
+    "step": 6,
+    "pair": [
+      "ef",
+      "bc"
+    ],
+    "frequency": 3,
+    "token_id": 263,
+    "token_hex": "efbc",
+    "display": "\\xef\\xbc"
+  },
+  {
+    "step": 7,
+    "pair": [
+      "6c",
+      "6f"
+    ],
+    "frequency": 3,
+    "token_id": 264,
+    "token_hex": "6c6f",
+    "display": "lo"
+  },
+  {
+    "step": 8,
+    "pair": [
+      "6c",
+      "6c6f"
+    ],
+    "frequency": 3,
+    "token_id": 265,
+    "token_hex": "6c6c6f",
+    "display": "llo"
+  },
+  {
+    "step": 9,
+    "pair": [
+      "6865",
+      "6c6c6f"
+    ],
+    "frequency": 3,
+    "token_id": 266,
+    "token_hex": "68656c6c6f",
+    "display": "hello"
+  },
+  {
+    "step": 10,
+    "pair": [
+      "63",
+      "6174"
+    ],
+    "frequency": 3,
+    "token_id": 267,
+    "token_hex": "636174",
+    "display": "cat"
+  },
+  {
+    "step": 11,
+    "pair": [
+      "62",
+      "616e"
+    ],
+    "frequency": 3,
+    "token_id": 268,
+    "token_hex": "62616e",
+    "display": "ban"
+  },
+  {
+    "step": 12,
+    "pair": [
+      "616e",
+      "61"
+    ],
+    "frequency": 3,
+    "token_id": 269,
+    "token_hex": "616e61",
+    "display": "ana"
+  },
+  {
+    "step": 13,
+    "pair": [
+      "20",
+      "77"
+    ],
+    "frequency": 3,
+    "token_id": 270,
+    "token_hex": "2077",
+    "display": " w"
+  },
+  {
+    "step": 14,
+    "pair": [
+      "20",
+      "636174"
+    ],
+    "frequency": 3,
+    "token_id": 271,
+    "token_hex": "20636174",
+    "display": " cat"
+  },
+  {
+    "step": 15,
+    "pair": [
+      "20",
+      "62616e"
+    ],
+    "frequency": 3,
+    "token_id": 272,
+    "token_hex": "2062616e",
+    "display": " ban"
+  },
+  {
+    "step": 16,
+    "pair": [
+      "efbc",
+      "8c"
+    ],
+    "frequency": 2,
+    "token_id": 273,
+    "token_hex": "efbc8c",
+    "display": "，"
+  },
+  {
+    "step": 17,
+    "pair": [
+      "e5",
+      "a5"
+    ],
+    "frequency": 2,
+    "token_id": 274,
+    "token_hex": "e5a5",
+    "display": "\\xe5\\xa5"
+  },
+  {
+    "step": 18,
+    "pair": [
+      "e5a5",
+      "bd"
+    ],
+    "frequency": 2,
+    "token_id": 275,
+    "token_hex": "e5a5bd",
+    "display": "好"
+  },
+  {
+    "step": 19,
+    "pair": [
+      "e4",
+      "bd"
+    ],
+    "frequency": 2,
+    "token_id": 276,
+    "token_hex": "e4bd",
+    "display": "\\xe4\\xbd"
+  },
+  {
+    "step": 20,
+    "pair": [
+      "e4bd",
+      "a0"
+    ],
+    "frequency": 2,
+    "token_id": 277,
+    "token_hex": "e4bda0",
+    "display": "你"
+  },
+  {
+    "step": 21,
+    "pair": [
+      "e4bda0",
+      "e5a5bd"
+    ],
+    "frequency": 2,
+    "token_id": 278,
+    "token_hex": "e4bda0e5a5bd",
+    "display": "你好"
+  },
+  {
+    "step": 22,
+    "pair": [
+      "72",
+      "6c"
+    ],
+    "frequency": 2,
+    "token_id": 279,
+    "token_hex": "726c",
+    "display": "rl"
+  }
+]

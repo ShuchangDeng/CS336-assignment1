@@ -1,0 +1,62 @@
+{
+  "verified": "2026-12-16",
+  "python": "3.12.16",
+  "system": "macOS-27.2.1-arm64-arm-64bit",
+  "regex": "2026.3.32",
+  "pytest": "9.0.2",
+  "corpus_sha256": "2ee225df7ddfe25158e3d4978702d3646c46ba5a7b28c8746f8362052c5989b2",
+  "counts_identical": true,
+  "model_fields_identical": {
+    "vocab": true,
+    "merges": true,
+    "trace": true,
+    "format": true,
+    "pattern": true,
+    "special_tokens": true
+  },
+  "old_model_sha256": "c68a4fa017566ec0772cc7ac4bc6947e1a6f7514b7b0ba8c96958afcb4f0e4e9",
+  "new_model_sha256": "dc8f8ba055e8e383e9696131757600928fc0cb23115cfec02c6720b628e39770",
+  "step_1_ties": [
+    [
+      "a",
+      "n",
+      7
+    ],
+    [
+      "t",
+      "he",
+      7
+    ]
+  ],
+  "aaa_weighted": 6,
+  "aaa_after_merge": [
+    "aa",
+    "a"
+  ],
+  "rank_demo": [
+    {
+      "ids": [
+        256,
+        99
+      ],
+      "decoded": "abc",
+      "order": [
+        "ab",
+        "bc"
+      ]
+    },
+    {
+      "ids": [
+        97,
+        257
+      ],
+      "decoded": "abc",
+      "order": [
+        "bc",
+        "ab"
+      ]
+    }
+  ],
+  "raw_he": "he",
+  "merged_he": "he"
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "text": "你好",
+    "ids": [
+      278
+    ],
+    "decoded": "你好",
+    "bytes_hex": [
+      "e4bda0e5a5bd"
+    ]
+  },
+  {
+    "text": "🙂",
+    "ids": [
+      240,
+      159,
+      153,
+      130
+    ],
+    "decoded": "🙂",
+    "bytes_hex": [
+      "f0",
+      "9f",
+      "99",
+      "82"
+    ]
+  },
+  {
+    "text": "你好，hello world!🙂",
+    "ids": [
+      278,
+      273,
+      266,
+      270,
+      111,
+      279,
+      100,
+      33,
+      240,
+      159,
+      153,
+      130
+    ],
+    "decoded": "你好，hello world!🙂",
+    "bytes_hex": [
+      "e4bda0e5a5bd",
+      "efbc8c",
+      "68656c6c6f",
+      "2077",
+      "6f",
+      "726c",
+      "64",
+      "21",
+      "f0",
+      "9f",
+      "99",
+      "82"
+    ]
+  },
+  {
+    "text": "he",
+    "ids": [
+      257
+    ],
+    "decoded": "he",
+    "bytes_hex": [
+      "6865"
+    ]
+  },
+  {
+    "text": "h<|endoftext|>e",
+    "ids": [
+      104,
+      256,
+      101
+    ],
+    "decoded": "h<|endoftext|>e",
+    "bytes_hex": [
+      "68",
+      "3c7c656e646f66746578747c3e",
+      "65"
+    ]
+  },
+  {
+    "text": "你好<|endoftext|>🙂",
+    "ids": [
+      278,
+      256,
+      240,
+      159,
+      153,
+      130
+    ],
+    "decoded": "你好<|endoftext|>🙂",
+    "bytes_hex": [
+      "e4bda0e5a5bd",
+      "3c7c656e646f66746578747c3e",
+      "f0",
+      "9f",
+      "99",
+      "82"
+    ]
+  },
+  {
+    "text": "<|endoftext|><|endoftext|>",
+    "ids": [
+      256,
+      256
+    ],
+    "decoded": "<|endoftext|><|endoftext|>",
+    "bytes_hex": [
+      "3c7c656e646f66746578747c3e",
+      "3c7c656e646f66746578747c3e"
+    ]
+  },
+  {
+    "text": "aaa",
+    "ids": [
+      261,
+      97
+    ],
+    "decoded": "aaa",
+    "bytes_hex": [
+      "6161",
+      "61"
+    ]
+  },
+  {
+    "text": "hello",
+    "ids": [
+      266
+    ],
+    "decoded": "hello",
+    "bytes_hex": [
+      "68656c6c6f"
+    ]
+  }
+]

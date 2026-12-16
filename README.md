@@ -2,7 +2,7 @@
 
 基于 [Stanford CS336](https://github.com/stanford-cs336/assignment1-basics) 的[课程改编版](https://github.com/JLiu-1/CS336-assignment1)，实现字节级 BPE、Transformer、AdamW、可恢复训练和文本采样，并且在 RTX 4090 上比较了混合精度与 RMSNorm 对速度、显存及验证损失的影响。
 
-**[逐项代码位置与正确性证据](docs/experiments/README.md)** · [训练与生成](docs/experiments/m4/report.md) · [两组对照实验](docs/experiments/m5/report.md) · [配置索引](configs/README.md) · [课程原说明](docs/README.md)
+**[逐项代码位置与正确性证据](docs/experiments/README.md)** · [M1 分词器报告](templates/m1_report.md) · [训练与生成](docs/experiments/m4/report.md) · [两组对照实验](docs/experiments/m5/report.md) · [配置索引](configs/README.md) · [课程原说明](docs/README.md)
 
 ## M1–M5 完成情况
 
@@ -41,7 +41,7 @@ BF16 节省 31.08 MiB，吞吐量下降 11.00%。移除 RMSNorm 后吞吐量提�
 
 | 类别 | 文件与用途 |
 |---|---|
-| 修改 · M1 | [naive.py](tokenizer_lab_code/naive.py) 训练 BPE，[tokenizer.py](tokenizer_lab_code/tokenizer.py) 编码和解码 |
+| 修改 · M1 | [逐项报告](templates/m1_report.md)与[验收记录](docs/experiments/m1)，[naive.py](tokenizer_lab_code/naive.py) 训练 BPE，[tokenizer.py](tokenizer_lab_code/tokenizer.py) 编码和解码 |
 | 修改 · M2 | [layers.py](transformer_lab_code/layers.py) 基础层，[attention.py](transformer_lab_code/attention.py) 注意力与 RoPE，[model.py](transformer_lab_code/model.py) 残差与完整前向 |
 | 修改 · M3 | [losses.py](training_lab_code/losses.py) 交叉熵，[optimizer.py](training_lab_code/optimizer.py) AdamW、调度和裁剪 |
 | 修改 · M4 | [data.py](training_lab_code/data.py) 采样，[student.py](training_lab_code/student.py) 训练与验证，[sampling.py](generation_lab_code/sampling.py) 生成 |
