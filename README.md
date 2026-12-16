@@ -2,7 +2,9 @@
 
 基于 [Stanford CS336](https://github.com/stanford-cs336/assignment1-basics) 的[课程改编版](https://github.com/JLiu-1/CS336-assignment1)，实现字节级 BPE、Transformer、AdamW、可恢复训练和文本采样，并且在 RTX 4090 上比较了混合精度与 RMSNorm 对速度、显存及验证损失的影响。
 
-**[逐项代码位置与正确性证据](docs/experiments/README.md)** · [M1 分词器报告](templates/m1_report.md) · [训练与生成](docs/experiments/m4/report.md) · [两组对照实验](docs/experiments/m5/report.md) · [配置索引](configs/README.md) · [课程原说明](docs/README.md)
+**[逐项代码位置与正确性证据](docs/experiments/README.md)** · [配置索引](configs/README.md) · [课程原说明](docs/README.md)
+
+**课程报告**　[M1 分词器](templates/m1_report.md) · [M2 Transformer](templates/m2_report.md) · [M3 优化](templates/m3_report.md) · [M4 训练与生成](templates/m4_report.md) · [M5 两组对照实验](templates/m5_report.md)
 
 ## M1–M5 完成情况
 
@@ -47,6 +49,7 @@ BF16 节省 31.08 MiB，吞吐量下降 11.00%。移除 RMSNorm 后吞吐量提�
 | 修改 · M4 | [data.py](training_lab_code/data.py) 采样，[student.py](training_lab_code/student.py) 训练与验证，[sampling.py](generation_lab_code/sampling.py) 生成 |
 | 新增 · M5 | [BF16](configs/m5_bf16.json)、[首次关闭归一化](configs/m5_no_norm.json)、[补跑基线](configs/m5_rmsnorm_3500.json)、[补跑候选](configs/m5_no_norm_3500.json) 四份配置，复用课程开关 |
 | 新增 · 证据 | [实验目录](docs/experiments/README.md)收录任务索引、[M4](docs/experiments/m4)、[M5](docs/experiments/m5) 和[中止运行](docs/experiments/rmsnorm)的报告、曲线与轻量核验记录 |
+| 课程报告 | 填写 [M1–M5 报告](templates/)，附 [M2 测量记录](docs/experiments/m2)和 [M3 优化实验](docs/experiments/m3) |
 | 文档与本地文件 | 更新本页和 [.gitignore](.gitignore)，新增[课程入口](docs/README.md)和[配置索引](configs/README.md) |
 
 ## 复核入口

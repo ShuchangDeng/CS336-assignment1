@@ -1,0 +1,14 @@
+{
+  "checkpoint_sha256": "b070529a2f63572636b8888e1284a66eb19549be039fae82b6107197506d112e",
+  "data_identity": "64b4559b6b153861628de94055b92b6a88b6e1ee30ed15d5a1af75cf4619712c",
+  "history_matches_checkpoint": true,
+  "prefix_matches": true,
+  "optimizer_steps": 500,
+  "train_steps": 500,
+  "validation_points": 7,
+  "device": "cpu",
+  "chip": "Apple M5",
+  "memory_gib": 16,
+  "omp_num_threads": 4,
+  "commit": "34a8e34e312954b0366f728ba09a213813eff75f"
+}
