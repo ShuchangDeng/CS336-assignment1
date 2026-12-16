@@ -4,6 +4,20 @@
 
 **所有阶段在同一个分支、同一套代码中完成。后面的阶段直接调用你前面写的实现，没有附带前面阶段的答案。** 每完成一个阶段提交一次 Git commit；如需标记提交，可使用 `m1-submission` 等 tag，不必切换 milestone 分支。
 
+## 本次实验记录
+
+本次实验沿用提交 `34a8e34` 的实现。M4 和 M5 使用自制 TinyStoriesV2-GPT4 备用子集及 M1 训练的 10K 词表。正式训练的课程要求见下文，尚未确认可否用这套数据替代统一发放的文件。
+
+- [M4 短训练与生成](docs/experiments/m4/report.md)在 Mac CPU 上完成 500 步，验证损失从 9.2222 降至 2.7962。
+- [M5 单卡混合精度对照](docs/experiments/m5/report.md)在 RTX 4090 上比较 [FP32](configs/m5_baseline.json) 和 [BF16](configs/m5_bf16.json)。每组从头训练 5,000 步，处理 40,960,000 个 Token。两组最终验证损失分别为 1.92347 和 1.92389，端到端吞吐量分别为 74,984 和 66,735 tokens/s。
+
+在保留实验目录和 checkpoint 的原机器上，可运行以下命令复核。仓库只保留轻量记录，完整日志、原始语料与权重留在本地。
+
+```sh
+.venv/bin/python -m lab_tools.check m4 --submission var/m4_local/m4_submission/submission.json
+.venv/bin/python -m lab_tools.check m5 --submission var/m5_formal_20261216_0928/m5_submission/submission.json
+```
+
 ## 从哪里开始
 
 作业说明 PDF：[中文翻译版](cs336_assignment1_basics_zh_cn.pdf) · [英文原版](cs336_assignment1_basics.pdf)。阅读时可结合下方各阶段实验说明；本课程的必做与选做范围以五份实验说明为准。

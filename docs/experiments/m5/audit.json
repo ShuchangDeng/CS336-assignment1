@@ -1,0 +1,33 @@
+{
+  "fp32": {
+    "checkpoint_sha256": "5acc21c3248bf916f7e404d5388c982c8503cc43b4dd8ddb2004adbb467309d2",
+    "history_matches": true,
+    "finite_fp32_parameters": true,
+    "finite_optimizer_moments": true,
+    "optimizer_steps": 5000,
+    "training_steps": 5000,
+    "eval_points": 51,
+    "ordinary_intervals": 4900,
+    "trial_100_val_loss_delta": 0.0,
+    "generated_tokens": 128,
+    "saw_eos": false
+  },
+  "bf16": {
+    "checkpoint_sha256": "640d24e2d32a547df92dd5c9a7af10c65f2b403fd46d47ab098efba5c902eaef",
+    "history_matches": true,
+    "finite_fp32_parameters": true,
+    "finite_optimizer_moments": true,
+    "optimizer_steps": 5000,
+    "training_steps": 5000,
+    "eval_points": 51,
+    "ordinary_intervals": 4900,
+    "trial_100_val_loss_delta": 0.0,
+    "generated_tokens": 128,
+    "saw_eos": false
+  },
+  "numpy_sampler_final_states_match": true,
+  "only_precision_differs": true,
+  "data_identity": "64b4559b6b153861628de94055b92b6a88b6e1ee30ed15d5a1af75cf4619712c",
+  "source_digest": "3f62e9b28a37ecaa67c67d6b1110bf4fff55521bb747f77c7529cfe578af2a6f",
+  "commit": "34a8e34e312954b0366f728ba09a213813eff75f"
+}

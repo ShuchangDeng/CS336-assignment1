@@ -1,0 +1,23 @@
+{
+  "code_sha256": "3f62e9b28a37ecaa67c67d6b1110bf4fff55521bb747f77c7529cfe578af2a6f",
+  "data_identity": "64b4559b6b153861628de94055b92b6a88b6e1ee30ed15d5a1af75cf4619712c",
+  "train_tokens": 8157994,
+  "valid_tokens": 510852,
+  "tokenizer_sha256": "47ccf9b8072d7295dd501f41a69223361a0c99d41f24826a4cc1298f0e655a62",
+  "config_hashes": [
+    "69eec725859a20a8e543866cafdc8c8b9a1dadf19d53a2ce8c37bb9dd841ac43",
+    "a91fe753041d0e9c5212c6e73ebda1a6ade11338e17a954bfe7047e3386e2017"
+  ],
+  "python": "3.12.16",
+  "torch": "2.11.0+cu126",
+  "cuda": "12.6",
+  "device": "NVIDIA GeForce RTX 4090",
+  "bf16": true,
+  "float32": "highest",
+  "order": [
+    "fp32",
+    "bf16"
+  ],
+  "total_steps": 5000,
+  "driver": "550.142"
+}
