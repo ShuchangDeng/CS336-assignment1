@@ -1,0 +1,25 @@
+{
+  "rmsnorm": {
+    "checkpoint_sha256": "9a468e82318e390727f3f3db87e106894502ffde27ce1f9b0087a32fa63fb8f5",
+    "history_matches": true,
+    "optimizer_steps": 3500,
+    "finite_check": true,
+    "validation_points": 36,
+    "new_tokens": 128,
+    "eos": false
+  },
+  "no_norm": {
+    "checkpoint_sha256": "6e90851f9d76a4786a145ad522183b002ef5a001fec2fb0b9cad2fcfe78e63b5",
+    "history_matches": true,
+    "optimizer_steps": 3500,
+    "finite_check": true,
+    "validation_points": 36,
+    "new_tokens": 128,
+    "eos": false
+  },
+  "data_identity": "64b4559b6b153861628de94055b92b6a88b6e1ee30ed15d5a1af75cf4619712c",
+  "training_code_sha256": "3f62e9b28a37ecaa67c67d6b1110bf4fff55521bb747f77c7529cfe578af2a6f",
+  "only_diff": "model.use_norm",
+  "numpy_sampler_final_states_match": true,
+  "trial_val_delta_at_100": 0.0
+}

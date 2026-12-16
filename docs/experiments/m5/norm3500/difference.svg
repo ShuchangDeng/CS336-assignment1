@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="492" viewBox="0 0 1040 492" role="img" aria-label="验证损失差 · 第 100 步起" font-family="PingFang SC,Microsoft YaHei,system-ui,sans-serif">
+<rect width="1040" height="492" fill="white"/>
+<text x="32.00" y="39.00" fill="#102f45" text-anchor="start" font-size="23" font-weight="650" >验证损失差 · 第 100 步起</text>
+<text x="32.00" y="73.00" fill="#466174" text-anchor="start" font-size="15" font-weight="400" >无 RMSNorm − RMSNorm  ·  负值表示 无 RMSNorm 验证损失较低</text>
+<text x="84.00" y="411.00" fill="#466174" text-anchor="end" font-size="15" font-weight="400" >-0.1500</text>
+<line x1="100.00" y1="406.00" x2="972.00" y2="406.00" stroke="#dfe7eb" stroke-width="1" />
+<text x="84.00" y="360.00" fill="#466174" text-anchor="end" font-size="15" font-weight="400" >-0.1000</text>
+<line x1="100.00" y1="355.00" x2="972.00" y2="355.00" stroke="#dfe7eb" stroke-width="1" />
+<text x="84.00" y="309.00" fill="#466174" text-anchor="end" font-size="15" font-weight="400" >-0.0500</text>
+<line x1="100.00" y1="304.00" x2="972.00" y2="304.00" stroke="#dfe7eb" stroke-width="1" />
+<text x="84.00" y="258.00" fill="#466174" text-anchor="end" font-size="15" font-weight="400" >0.0000</text>
+<line x1="100.00" y1="253.00" x2="972.00" y2="253.00" stroke="#9ab1be" stroke-width="1.6" />
+<text x="84.00" y="207.00" fill="#466174" text-anchor="end" font-size="15" font-weight="400" >0.0500</text>
+<line x1="100.00" y1="202.00" x2="972.00" y2="202.00" stroke="#dfe7eb" stroke-width="1" />
+<text x="84.00" y="156.00" fill="#466174" text-anchor="end" font-size="15" font-weight="400" >0.1000</text>
+<line x1="100.00" y1="151.00" x2="972.00" y2="151.00" stroke="#dfe7eb" stroke-width="1" />
+<text x="84.00" y="105.00" fill="#466174" text-anchor="end" font-size="15" font-weight="400" >0.1500</text>
+<line x1="100.00" y1="100.00" x2="972.00" y2="100.00" stroke="#dfe7eb" stroke-width="1" />
+<line x1="100.00" y1="406.00" x2="100.00" y2="412.00" stroke="#9aadba" stroke-width="1" />
+<text x="100.00" y="433.00" fill="#466174" text-anchor="middle" font-size="15" font-weight="400" >0</text>
+<line x1="224.57" y1="406.00" x2="224.57" y2="412.00" stroke="#9aadba" stroke-width="1" />
+<text x="224.57" y="433.00" fill="#466174" text-anchor="middle" font-size="15" font-weight="400" >4.096</text>
+<line x1="349.14" y1="406.00" x2="349.14" y2="412.00" stroke="#9aadba" stroke-width="1" />
+<text x="349.14" y="433.00" fill="#466174" text-anchor="middle" font-size="15" font-weight="400" >8.192</text>
+<line x1="473.71" y1="406.00" x2="473.71" y2="412.00" stroke="#9aadba" stroke-width="1" />
+<text x="473.71" y="433.00" fill="#466174" text-anchor="middle" font-size="15" font-weight="400" >12.288</text>
+<line x1="598.29" y1="406.00" x2="598.29" y2="412.00" stroke="#9aadba" stroke-width="1" />
+<text x="598.29" y="433.00" fill="#466174" text-anchor="middle" font-size="15" font-weight="400" >16.384</text>
+<line x1="722.86" y1="406.00" x2="722.86" y2="412.00" stroke="#9aadba" stroke-width="1" />
+<text x="722.86" y="433.00" fill="#466174" text-anchor="middle" font-size="15" font-weight="400" >20.48</text>
+<line x1="847.43" y1="406.00" x2="847.43" y2="412.00" stroke="#9aadba" stroke-width="1" />
+<text x="847.43" y="433.00" fill="#466174" text-anchor="middle" font-size="15" font-weight="400" >24.576</text>
+<line x1="972.00" y1="406.00" x2="972.00" y2="412.00" stroke="#9aadba" stroke-width="1" />
+<text x="972.00" y="433.00" fill="#466174" text-anchor="middle" font-size="15" font-weight="400" >28.672</text>
+<text x="536.00" y="474.00" fill="#466174" text-anchor="middle" font-size="16" font-weight="500" >累计训练量（百万 tokens）</text>
+<polyline points="124.91,371.28 149.83,283.18 174.74,229.47 199.66,215.09 224.57,210.95 249.49,195.21 274.40,187.65 299.31,177.42 324.23,172.90 349.14,166.29 374.06,165.18 398.97,162.90 423.89,162.56 448.80,155.77 473.71,150.35 498.63,161.39 523.54,160.96 548.46,154.49 573.37,163.14 598.29,160.71 623.20,160.49 648.11,162.83 673.03,167.67 697.94,164.04 722.86,165.03 747.77,168.42 772.69,171.15 797.60,172.72 822.51,177.44 847.43,179.77 872.34,177.65 897.26,179.51 922.17,182.60 947.09,177.31 972.00,182.02" stroke="#008472" fill="none" stroke-width="2.5"  stroke-linejoin="round"/>
+<circle cx="124.91" cy="371.28" r="2.65" fill="#008472">
+<title>第 100 步 · 无 RMSNorm − RMSNorm  -0.115965</title>
+</circle>
+<circle cx="149.83" cy="283.18" r="2.65" fill="#008472">
+<title>第 200 步 · 无 RMSNorm − RMSNorm  -0.029593</title>
+</circle>
+<circle cx="174.74" cy="229.47" r="2.65" fill="#008472">
+<title>第 300 步 · 无 RMSNorm − RMSNorm  0.023066</title>
+</circle>
+<circle cx="199.66" cy="215.09" r="2.65" fill="#008472">
+<title>第 400 步 · 无 RMSNorm − RMSNorm  0.037162</title>
+</circle>
+<circle cx="224.57" cy="210.95" r="2.65" fill="#008472">
+<title>第 500 步 · 无 RMSNorm − RMSNorm  0.041222</title>
+</circle>
+<circle cx="249.49" cy="195.21" r="2.65" fill="#008472">
+<title>第 600 步 · 无 RMSNorm − RMSNorm  0.056661</title>
+</circle>
+<circle cx="274.40" cy="187.65" r="2.65" fill="#008472">
+<title>第 700 步 · 无 RMSNorm − RMSNorm  0.064068</title>
+</circle>
+<circle cx="299.31" cy="177.42" r="2.65" fill="#008472">
+<title>第 800 步 · 无 RMSNorm − RMSNorm  0.074101</title>
+</circle>
+<circle cx="324.23" cy="172.90" r="2.65" fill="#008472">
+<title>第 900 步 · 无 RMSNorm − RMSNorm  0.078534</title>
+</circle>
+<circle cx="349.14" cy="166.29" r="2.65" fill="#008472">
+<title>第 1000 步 · 无 RMSNorm − RMSNorm  0.085012</title>
+</circle>
+<circle cx="374.06" cy="165.18" r="2.65" fill="#008472">
+<title>第 1100 步 · 无 RMSNorm − RMSNorm  0.086102</title>
+</circle>
+<circle cx="398.97" cy="162.90" r="2.65" fill="#008472">
+<title>第 1200 步 · 无 RMSNorm − RMSNorm  0.088338</title>
+</circle>
+<circle cx="423.89" cy="162.56" r="2.65" fill="#008472">
+<title>第 1300 步 · 无 RMSNorm − RMSNorm  0.088666</title>
+</circle>
+<circle cx="448.80" cy="155.77" r="2.65" fill="#008472">
+<title>第 1400 步 · 无 RMSNorm − RMSNorm  0.095324</title>
+</circle>
+<circle cx="473.71" cy="150.35" r="2.65" fill="#008472">
+<title>第 1500 步 · 无 RMSNorm − RMSNorm  0.100636</title>
+</circle>
+<circle cx="498.63" cy="161.39" r="2.65" fill="#008472">
+<title>第 1600 步 · 无 RMSNorm − RMSNorm  0.089813</title>
+</circle>
+<circle cx="523.54" cy="160.96" r="2.65" fill="#008472">
+<title>第 1700 步 · 无 RMSNorm − RMSNorm  0.090237</title>
+</circle>
+<circle cx="548.46" cy="154.49" r="2.65" fill="#008472">
+<title>第 1800 步 · 无 RMSNorm − RMSNorm  0.096576</title>
+</circle>
+<circle cx="573.37" cy="163.14" r="2.65" fill="#008472">
+<title>第 1900 步 · 无 RMSNorm − RMSNorm  0.088095</title>
+</circle>
+<circle cx="598.29" cy="160.71" r="2.65" fill="#008472">
+<title>第 2000 步 · 无 RMSNorm − RMSNorm  0.090483</title>
+</circle>
+<circle cx="623.20" cy="160.49" r="2.65" fill="#008472">
+<title>第 2100 步 · 无 RMSNorm − RMSNorm  0.090698</title>
+</circle>
+<circle cx="648.11" cy="162.83" r="2.65" fill="#008472">
+<title>第 2200 步 · 无 RMSNorm − RMSNorm  0.088399</title>
+</circle>
+<circle cx="673.03" cy="167.67" r="2.65" fill="#008472">
+<title>第 2300 步 · 无 RMSNorm − RMSNorm  0.083658</title>
+</circle>
+<circle cx="697.94" cy="164.04" r="2.65" fill="#008472">
+<title>第 2400 步 · 无 RMSNorm − RMSNorm  0.087211</title>
+</circle>
+<circle cx="722.86" cy="165.03" r="2.65" fill="#008472">
+<title>第 2500 步 · 无 RMSNorm − RMSNorm  0.086243</title>
+</circle>
+<circle cx="747.77" cy="168.42" r="2.65" fill="#008472">
+<title>第 2600 步 · 无 RMSNorm − RMSNorm  0.082917</title>
+</circle>
+<circle cx="772.69" cy="171.15" r="2.65" fill="#008472">
+<title>第 2700 步 · 无 RMSNorm − RMSNorm  0.080244</title>
+</circle>
+<circle cx="797.60" cy="172.72" r="2.65" fill="#008472">
+<title>第 2800 步 · 无 RMSNorm − RMSNorm  0.078708</title>
+</circle>
+<circle cx="822.51" cy="177.44" r="2.65" fill="#008472">
+<title>第 2900 步 · 无 RMSNorm − RMSNorm  0.074078</title>
+</circle>
+<circle cx="847.43" cy="179.77" r="2.65" fill="#008472">
+<title>第 3000 步 · 无 RMSNorm − RMSNorm  0.071798</title>
+</circle>
+<circle cx="872.34" cy="177.65" r="2.65" fill="#008472">
+<title>第 3100 步 · 无 RMSNorm − RMSNorm  0.073874</title>
+</circle>
+<circle cx="897.26" cy="179.51" r="2.65" fill="#008472">
+<title>第 3200 步 · 无 RMSNorm − RMSNorm  0.072049</title>
+</circle>
+<circle cx="922.17" cy="182.60" r="2.65" fill="#008472">
+<title>第 3300 步 · 无 RMSNorm − RMSNorm  0.069024</title>
+</circle>
+<circle cx="947.09" cy="177.31" r="2.65" fill="#008472">
+<title>第 3400 步 · 无 RMSNorm − RMSNorm  0.074210</title>
+</circle>
+<circle cx="972.00" cy="182.02" r="2.65" fill="#008472">
+<title>第 3500 步 · 无 RMSNorm − RMSNorm  0.069588</title>
+</circle>
+<line x1="174.74" y1="229.47" x2="262.74" y2="300.00" stroke="#466174" stroke-width="1" />
+<text x="272.74" y="305.00" fill="#102f45" text-anchor="start" font-size="15" font-weight="550" >第 300 步首次转正</text>
+</svg>

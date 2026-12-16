@@ -6,17 +6,22 @@
 
 ## 本次实验记录
 
-本次实验沿用提交 `34a8e34` 的实现。M4 和 M5 使用自制 TinyStoriesV2-GPT4 备用子集及 M1 训练的 10K 词表。正式训练的课程要求见下文，尚未确认可否用这套数据替代统一发放的文件。
-
 - [M4 短训练与生成](docs/experiments/m4/report.md)在 Mac CPU 上完成 500 步，验证损失从 9.2222 降至 2.7962。
-- [M5 单卡混合精度对照](docs/experiments/m5/report.md)在 RTX 4090 上比较 [FP32](configs/m5_baseline.json) 和 [BF16](configs/m5_bf16.json)。每组从头训练 5,000 步，处理 40,960,000 个 Token。两组最终验证损失分别为 1.92347 和 1.92389，端到端吞吐量分别为 74,984 和 66,735 tokens/s。
-- [M5 补充实验 · RMSNorm 消融](docs/experiments/rmsnorm/report.md)使用固定学习率日程。关闭 [全部 RMSNorm](configs/m5_no_norm.json) 后第 3,584 步出现非有限梯度范数，已保留失败记录。报告只对比共同保存的前 3,500 步。
+- [M5 综合实验报告](docs/experiments/m5/report.md)收录 RTX 4090 上的混合精度对照、RMSNorm 消融、生成样本、验证曲线和中断分析。
 
-在保留实验目录和 checkpoint 的原机器上，可运行以下命令复核。仓库只保留轻量记录，完整日志、原始语料与权重留在本地。
+| M5 对照 | 每组步数 | 最终验证损失 | 端到端吞吐量（tokens/s） |
+|---|---:|---:|---:|
+| [FP32](configs/m5_baseline.json) → [BF16](configs/m5_bf16.json) | 5,000 | 1.92347 → 1.92389 | 74,984 → 66,735 |
+| [保留 RMSNorm](configs/m5_rmsnorm_3500.json) → [移除 RMSNorm](configs/m5_no_norm_3500.json) | 3,500 | 1.96764 → 2.03723 | 77,114 → 98,663 |
+
+首次移除 RMSNorm 的 5,000 步实验在第 3,584 步因梯度范数非有限而中止，保留了[失败记录](docs/experiments/rmsnorm/failure.json)及[中断分析](docs/experiments/rmsnorm/report.md)。此后选取 3,500 步预算，两组均从头补跑，沿用 5,000 步学习率日程。移除 RMSNorm 后，吞吐量提高 27.94%，验证困惑度上升 7.21%。短预算下完成训练不能证明更长训练稳定。
+
+M4 和 M5 均使用自制 TinyStoriesV2-GPT4 备用子集与 M1 训练的 10K 词表。课程是否允许替代统一发放的数据仍待确认。两份 M5 清单分别验收，试跑与失败记录不参与终点对照。仓库保留报告和轻量记录，以下命令需要本地完整运行目录和 checkpoint。
 
 ```sh
 .venv/bin/python -m lab_tools.check m4 --submission var/m4_local/m4_submission/submission.json
 .venv/bin/python -m lab_tools.check m5 --submission var/m5_formal_20261216_0928/m5_submission/submission.json
+.venv/bin/python -m lab_tools.check m5 --submission var/m5_norm3500_20261216_1012/m5_submission/submission.json
 ```
 
 ## 从哪里开始
