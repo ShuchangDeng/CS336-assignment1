@@ -1,0 +1,21 @@
+{
+  "data_identity": "64b4559b6b153861628de94055b92b6a88b6e1ee30ed15d5a1af75cf4619712c",
+  "code_sha256": "3f62e9b28a37ecaa67c67d6b1110bf4fff55521bb747f77c7529cfe578af2a6f",
+  "baseline_final_loss": 1.9234678242355585,
+  "baseline_checkpoint_sha256": "5acc21c3248bf916f7e404d5388c982c8503cc43b4dd8ddb2004adbb467309d2",
+  "only_change": "model.use_norm",
+  "candidate_config_sha256": "2cdbe5eee1e2550bd2290e42d18fad77e83a45004ac038529904c238ed85a2ed",
+  "rmsnorm": {
+    "parameters": 8333568,
+    "norms": 9,
+    "cpu_forward_loss": 9.223955154418945,
+    "finite_gradients": true
+  },
+  "no_norm": {
+    "parameters": 8331264,
+    "norms": 0,
+    "cpu_forward_loss": 11.48182487487793,
+    "finite_gradients": true
+  },
+  "common_initial_weights_match_cpu": true
+}

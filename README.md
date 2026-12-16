@@ -10,6 +10,7 @@
 
 - [M4 短训练与生成](docs/experiments/m4/report.md)在 Mac CPU 上完成 500 步，验证损失从 9.2222 降至 2.7962。
 - [M5 单卡混合精度对照](docs/experiments/m5/report.md)在 RTX 4090 上比较 [FP32](configs/m5_baseline.json) 和 [BF16](configs/m5_bf16.json)。每组从头训练 5,000 步，处理 40,960,000 个 Token。两组最终验证损失分别为 1.92347 和 1.92389，端到端吞吐量分别为 74,984 和 66,735 tokens/s。
+- [M5 补充实验 · RMSNorm 消融](docs/experiments/rmsnorm/report.md)使用固定学习率日程。关闭 [全部 RMSNorm](configs/m5_no_norm.json) 后第 3,584 步出现非有限梯度范数，已保留失败记录。报告只对比共同保存的前 3,500 步。
 
 在保留实验目录和 checkpoint 的原机器上，可运行以下命令复核。仓库只保留轻量记录，完整日志、原始语料与权重留在本地。
 
