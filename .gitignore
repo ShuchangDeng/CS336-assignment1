@@ -161,6 +161,14 @@ cython_debug/
 
 .ruff_cache/
 *.zip
-# Local TinyStories source files
-/data/TinyStoriesV2-GPT4-train.txt
-/data/TinyStoriesV2-GPT4-valid.txt
+
+# Local course materials, student submissions and training artifacts
+.DS_Store
+/老师的授课文档/
+/data/
+/M[1-5]-实验报告-*.md
+/CS336-M1-M5-实验报告及附件-*/
+*.ckpt
+*.safetensors
+*.pt
+!tests/fixtures/**/*.pt
